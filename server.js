@@ -9,6 +9,7 @@ app.get('/', (req, res) => res.json({ sistema: 'SIGR', version: '1.0', estado: '
 app.use('/api/auth', require('./src/autenticacion/rutas'));
 app.use('/api/menu', require('./src/menu/rutas'));
 app.use('/api/pedidos', require('./src/pedidos/rutas'));
+app.use('/api/reservas', require('./src/reservas/rutas'));
 
 // Crea un administrador inicial si no existe ninguno
 const hayAdmin = db.prepare("SELECT id FROM usuarios WHERE rol = 'administrador'").get();
