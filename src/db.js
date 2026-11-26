@@ -28,6 +28,28 @@ db.exec(`
     categoria_id INTEGER NOT NULL,
     FOREIGN KEY (categoria_id) REFERENCES categorias(id)
   );
+
+    CREATE TABLE IF NOT EXISTS pedidos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_id INTEGER NOT NULL,
+    mesa INTEGER NOT NULL,
+    estado TEXT NOT NULL DEFAULT 'pendiente'
+      CHECK (estado IN ('pendiente', 'en_preparacion', 'listo', 'entregado', 'cancelado')),
+    total REAL NOT NULL DEFAULT 0,
+    creado_en TEXT DEFAULT CURRENT_TIMESTAMP,
+    actualizado_en TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+  );
+
+  CREATE TABLE IF NOT EXISTS pedido_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    pedido_id INTEGER NOT NULL,
+    plato_id INTEGER NOT NULL,
+    cantidad INTEGER NOT NULL CHECK (cantidad > 0),
+    precio_unitario REAL NOT NULL,
+    FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE CASCADE,
+    FOREIGN KEY (plato_id) REFERENCES platos(id)
+  );
 `);
 
 module.exports = db;
