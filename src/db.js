@@ -62,6 +62,19 @@ db.exec(`
     creado_en TEXT DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
   );
+
+    CREATE TABLE IF NOT EXISTS cierres_caja (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_id INTEGER NOT NULL,
+    fecha TEXT NOT NULL UNIQUE,
+    num_pedidos INTEGER NOT NULL,
+    total_ventas REAL NOT NULL,
+    efectivo_contado REAL NOT NULL,
+    diferencia REAL NOT NULL,
+    observaciones TEXT,
+    creado_en TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+  );
 `);
 
 module.exports = db;
